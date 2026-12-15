@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UPGrade — дом для геймеров в Ташкенте</title>
+<meta name="description" content="Игровые ПК, консоли, периферия, кресла и апгрейд компьютеров. Официальный партнёр Logitech, HyperX, Razer, Sony, ASUS. Ташкент, с 2009 года.">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307070a'/%3E%3Cpath d='M14 14h8v24a10 10 0 0 0 20 0V14h8v24a18 18 0 0 1-36 0z' fill='%23ff0096'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="vendor/lenis/lenis.css">
+<link rel="stylesheet" href="kit/zed-kit.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<!-- ===== Иконки ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="1.5"/><circle cx="12" cy="8" r="2.4"/><circle cx="12" cy="15" r="2.4"/><path d="M9 19.5h6"/></symbol>
+  <symbol id="i-console" viewBox="0 0 24 24"><path d="M7 2.5c3 .5 4 2 4 4v13c0 1.5-1 2.3-2.5 2L6 21c-1-.3-1.5-1-1.5-2V5c0-1.6 1-2.7 2.5-2.5z"/><path d="M13 5.5c0-1.5 1-2.5 2.5-2.5h1C18 3 19.5 4 19.5 6v13c0 1.5-1.2 2.5-2.7 2.5H15c-1.2 0-2-.8-2-2z"/></symbol>
+  <symbol id="i-ctrl" viewBox="0 0 24 24"><path d="M6.5 7.5h11A4.5 4.5 0 0 1 22 12l-.7 4.6a2.6 2.6 0 0 1-4.6 1.2L15 15.5H9l-1.7 2.3a2.6 2.6 0 0 1-4.6-1.2L2 12a4.5 4.5 0 0 1 4.5-4.5z"/><path d="M7 10.5v3.5M5.25 12.25h3.5"/><circle cx="16" cy="11" r=".6"/><circle cx="18" cy="13" r=".6"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="1.2"/><path d="M2 19.5h20L20 15H4z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="13" rx="1.2"/><path d="M8.5 21h7M12 16v5"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="1.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M18 10h.01M7 14h10"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 2v7M6 9h12"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="2" y="14" width="5" height="7" rx="1.2"/><rect x="17" y="14" width="5" height="7" rx="1.2"/></symbol>
+  <symbol id="i-stream" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></symbol>
+  <symbol id="i-chair" viewBox="0 0 24 24"><path d="M8 2h8l-1.2 11H9.2z"/><path d="M5.5 13h13M12 13v5M7 22l5-4 5 4M5.5 9v4M18.5 9v4"/></symbol>
+  <symbol id="i-desk" viewBox="0 0 24 24"><path d="M2 8h20M4 8v12M20 8v12M14 8v6h6"/></symbol>
+  <symbol id="i-parts" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-acc" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="1.5"/><circle cx="12" cy="14" r="4"/><circle cx="12" cy="6.5" r="1.1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2M9 13h6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.6 3.7 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.5 0 5.7 3.6 4.5 6.8C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 10 4 4M21 10l-4 4"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9.5 18h5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-2.3-2.3a4 4 0 0 0-5-5L4.4 12.4a4 4 0 0 1 5.3-5.3L12 9.4z" transform="scale(.9) translate(1 1)"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-cfg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M17.5 14v7M14 17.5h7"/></symbol>
+</svg>
+
+<!-- ===== Загрузка (как старт игры) ===== -->
+<div id="boot" aria-hidden="true">
+  <div class="boot-in">
+    <div class="boot-logo">UPG<i>rade</i></div>
+    <div class="boot-lines" id="bootLines"></div>
+    <div class="boot-bar"><i id="bootBar"></i></div>
+  </div>
+</div>
+
+<!-- ===== Шапка ===== -->
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a href="#hero" class="logo" aria-label="UPGrade">UPG<i>rade</i><small>SINCE 2009</small></a>
+    <nav class="nav" id="nav">
+      <a href="#catalog" data-i18n="nav.catalog">Каталог</a>
+      <a href="#builder" data-i18n="nav.builder">Конфигуратор</a>
+      <a href="#upgrade" data-i18n="nav.upgrade">Апгрейд</a>
+      <a href="#clubs" data-i18n="nav.clubs">Клубы</a>
+      <a href="#stores" data-i18n="nav.stores">Магазины</a>
+    </nav>
+    <div class="top-r">
+      <button class="ibtn" id="openSearch" aria-label="Поиск"><svg class="i"><use href="#i-search"/></svg></button>
+      <div class="seg cur" id="curSeg"><button data-cur="uzs" class="on">UZS</button><button data-cur="usd">USD</button></div>
+      <div class="seg" id="langSeg"><button data-lang="ru" class="on">RU</button><button data-lang="uz">UZ</button></div>
+      <button class="ibtn snd" id="sndBtn" aria-label="Звук"><svg class="i"><use href="#i-mute"/></svg></button>
+      <button class="ibtn favb" id="favBtn" aria-label="Избранное"><svg class="i"><use href="#i-heart"/></svg><span class="dot" id="favN"></span></button>
+      <button class="xp" id="xpBtn" title="Уровень игрока"><b id="xpLvl">LVL 1</b><span class="bar"><i id="xpBar"></i></span></button>
+      <button class="inv-btn" id="invBtn"><svg class="i"><use href="#i-bag"/></svg><span data-i18n="inv">Инвентарь</span><span class="n" id="invN">0</span></button>
+      <button class="ibtn burger" id="burger" aria-label="Меню"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu">
+  <button class="ibtn" data-close aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button>
+  <a href="#catalog" data-i18n="nav.catalog">Каталог</a>
+  <a href="#builder" data-i18n="nav.builder">Конфигуратор</a>
+  <a href="#upgrade" data-i18n="nav.upgrade">Апгрейд</a>
+  <a href="#clubs" data-i18n="nav.clubs">Клубы</a>
+  <a href="#stores" data-i18n="nav.stores">Магазины</a>
+  <div class="row">
+    <div class="seg" id="langSeg2"><button data-lang="ru" class="on">RU</button><button data-lang="uz">UZ</button></div>
+    <div class="seg" id="curSeg2"><button data-cur="uzs" class="on">UZS</button><button data-cur="usd">USD</button></div>
+  </div>
+</div>
+
+<!-- ===== Поиск ===== -->
+<div class="search" id="search">
+  <div class="search-box">
+    <div class="search-field hud"><svg class="i"><use href="#i-search"/></svg><input id="searchIn" autocomplete="off" data-i18n-ph="search.ph" placeholder="Найти: PS5, Razer, мышка, кресло…"><button class="ibtn" data-close aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="search-res" id="searchRes"></div>
+    <div class="search-hint" id="searchHint"></div>
+  </div>
+</div>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <canvas id="kbCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-l">
+      <div class="hud-line"><span class="live" id="hudOnline">ONLINE</span><span>TASHKENT · 41.32°N 69.25°E</span><span>PING <b id="ping">12</b> MS</span></div>
+      <h1 id="heroTitle"><span data-i18n="hero.t1">Прокачай</span><em data-i18n="hero.t2">свой сетап</em></h1>
+      <p class="lead" data-i18n="hero.lead">Игровые ПК, консоли, периферия и кресла от официальных партнёров Logitech, HyperX, Razer, Sony и ASUS. Соберём компьютер под твои игры и бесплатно привезём по Ташкенту.</p>
+      <div class="hero-cta">
+        <a href="#builder" class="btn"><svg class="i"><use href="#i-cfg"/></svg><span data-i18n="hero.cta1">Собрать ПК</span></a>
+        <a href="#catalog" class="btn btn--ghost"><span data-i18n="hero.cta2">В каталог</span><svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="hero-stats">
+        <div><b data-count="2009">2009</b><span data-i18n="st.since">на рынке с</span></div>
+        <div><b data-count="60" data-suf="+">60+</b><span data-i18n="st.clubs">игровых клубов</span></div>
+        <div><b data-count="32">32</b><span data-i18n="st.tour">турнира</span></div>
+        <div><b data-count="95" data-suf="%">95%</b><span data-i18n="st.rate">рейтинг</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="kb-hint" data-i18n-html="hero.hint">Нажимай <kbd>U</kbd><kbd>P</kbd><kbd>G</kbd> на своей клавиатуре —<br>3D-клавиатура повторит</div>
+</section>
+
+<div class="ticker"><div class="ticker-tr" id="ticker"></div></div>
+
+<!-- ===== РЕЖИМЫ ===== -->
+<section class="sec" id="modes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-i18n="modes.eb">Выбери режим</span><h2 data-i18n="modes.h">Что прокачиваем?</h2></div>
+      <p data-i18n="modes.p">Двадцать категорий в магазине: от коврика до топовой сборки. Нажми на режим, и каталог откроется сразу на нём.</p>
+    </div>
+    <div class="modes" id="modesGrid"></div>
+  </div>
+</section>
+
+<!-- ===== РАЗБОРКА ПК ===== -->
+<section id="explode">
+  <div class="ex-sticky">
+    <canvas id="exCanvas"></canvas>
+    <div id="exLabels"></div>
+    <div class="ex-text">
+      <span class="eyebrow" data-i18n="ex.eb">Сборка UPG изнутри</span>
+      <h2 data-i18n="ex.h">Разбери компьютер по деталям</h2>
+      <p data-i18n="ex.p">Крути колесо мыши: каждая деталь выезжает и рассказывает, зачем она нужна. Так мы собираем ПК для клубов и турниров.</p>
+      <div class="ex-step hud" id="exStep"><small>00 / 10</small><b data-i18n="ex.s0">Собранный корпус</b><span data-i18n="ex.s0d">Прокрути вниз, чтобы разобрать.</span></div>
+    </div>
+    <div class="ex-prog"><span data-i18n="ex.prog">РАЗБОРКА</span><div class="bar"><i id="exBar"></i></div><span id="exN">0%</span></div>
+  </div>
+</section>
+
+<!-- ===== КОНФИГУРАТОР ===== -->
+<section class="sec" id="builder">
+  <div class="gridbg"></div>
+  <div class="wrap" style="position:relative">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-i18n="cfg.eb">Конфигуратор</span><h2 data-i18n="cfg.h">Собери свой ПК</h2></div>
+      <p data-i18n="cfg.p">Выбери детали, и сразу увидишь цену, нужную мощность блока питания и сколько FPS будет в твоих играх.</p>
+    </div>
+    <div class="cfg">
+      <div>
+        <div class="presets" id="presets"></div>
+        <div id="slots"></div>
+      </div>
+      <aside class="sheet hud" id="sheet"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== КАТАЛОГ ===== -->
+<section class="sec" id="catalog" style="padding-top:60px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-i18n="cat.eb">Лут</span><h2 data-i18n="cat.h">Каталог</h2></div>
+      <p data-i18n="cat.p">Цвет рамки показывает «редкость» по цене: обычный, редкий, эпический и легендарный. Цены как в магазине.</p>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <select class="sel" id="sort" aria-label="Сортировка">
+        <option value="pop" data-i18n="sort.pop">Сначала хиты</option>
+        <option value="asc" data-i18n="sort.asc">Дешевле</option>
+        <option value="desc" data-i18n="sort.desc">Дороже</option>
+        <option value="sale" data-i18n="sort.sale">Скидка больше</option>
+      </select>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ===== АПГРЕЙД ===== -->
+<section class="sec" id="upgrade">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-i18n="up.eb">Сервис</span><h2 data-i18n="up.h">Квест «Апгрейд»</h2></div>
+      <p data-i18n="up.p">Старый ПК тормозит? Заберём его, найдём слабое место, заменим детали и вернём к порогу.</p>
+    </div>
+    <div class="quest" id="quest"></div>
+    <div class="skins">
+      <div class="skin-box hud">
+        <span class="eyebrow" data-i18n="up.skin.eb">Скины для ПК</span>
+        <h3 data-i18n="up.skin.h">Сделаем корпус как в игре</h3>
+        <p data-i18n="up.skin.p">Покраска, винилография, аэрография и RGB-подсветка под твой стиль, клан или любимую игру.</p>
+        <div class="skin-tags"><span data-i18n="up.t1">Покраска</span><span data-i18n="up.t2">Винилография</span><span data-i18n="up.t3">Аэрография</span><span>RGB</span></div>
+        <div><button class="btn" data-lead="upgrade"><span data-i18n="up.cta">Заказать апгрейд</span><svg class="i"><use href="#i-arrow"/></svg></button></div>
+      </div>
+      <div class="skin-art hud"><i></i><i></i><i></i>
+        <svg viewBox="0 0 120 160" fill="none" stroke="#fff" stroke-width="1.4"><rect x="20" y="10" width="80" height="140" rx="4"/><rect x="28" y="20" width="52" height="118" rx="2" stroke-opacity=".5"/><circle cx="54" cy="45" r="13" stroke="#ff0096" stroke-width="2.5"/><circle cx="54" cy="79" r="13" stroke="#ff0096" stroke-width="2.5"/><circle cx="54" cy="113" r="13" stroke="#ff0096" stroke-width="2.5"/><path d="M88 22v114" stroke="#d4ff3a" stroke-width="3"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== КЛУБЫ И КИБЕРСПОРТ ===== -->
+<section class="sec" id="clubs">
+  <div class="gridbg"></div>
+  <div class="wrap clubs" style="position:relative">
+    <div>
+      <span class="eyebrow" data-i18n="cl.eb">Киберспорт</span>
+      <h2 style="margin-top:16px" data-i18n="cl.h">Технический партнёр турниров Узбекистана</h2>
+      <p class="lead" data-i18n="cl.p">Отборочные и финалы играют на компьютерах UPG. Оснащаем компьютерные клубы под ключ: железо, мониторы, кресла, сеть и обслуживание.</p>
+      <div class="big-n">
+        <div class="hud"><b data-count="60" data-suf="+">60+</b><span data-i18n="cl.n1">клубов оснащено</span></div>
+        <div class="hud"><b data-count="32">32</b><span data-i18n="cl.n2">турнира проведено</span></div>
+      </div>
+      <div style="margin-top:22px"><button class="btn" data-lead="club"><span data-i18n="cl.cta">Оснастить клуб</span><svg class="i"><use href="#i-arrow"/></svg></button></div>
+    </div>
+    <div class="club-list" id="clubList"></div>
+  </div>
+</section>
+
+<!-- ===== ПОЧЕМУ МЫ ===== -->
+<section class="sec" id="why" style="padding-top:40px">
+  <div class="wrap">
+    <div class="perks" id="perks"></div>
+  </div>
+</section>
+
+<!-- ===== МАГАЗИНЫ ===== -->
+<section class="sec" id="stores" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-i18n="sh.eb">Точки сохранения</span><h2 data-i18n="sh.h">Магазины и доставка</h2></div>
+      <p data-i18n="sh.p">Приходи потрогать технику или закажи доставку. По Ташкенту привезём бесплатно.</p>
+    </div>
+    <div class="stores" id="storesGrid"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-big" aria-hidden="true">UPG<i>rade</i></div>
+    <div class="foot-g">
+      <div>
+        <h4 data-i18n="ft.soc">Мы в соцсетях</h4>
+        <div class="soc" id="soc"></div>
+      </div>
+      <div>
+        <h4 data-i18n="ft.shop">Магазин</h4>
+        <a href="#catalog" data-i18n="nav.catalog">Каталог</a>
+        <a href="#builder" data-i18n="nav.builder">Конфигуратор</a>
+        <a href="#catalog" data-sale-link data-i18n="ft.sale">Скидки</a>
+      </div>
+      <div>
+        <h4 data-i18n="ft.serv">Услуги</h4>
+        <a href="#upgrade" data-i18n="nav.upgrade">Апгрейд</a>
+        <a href="#clubs" data-i18n="ft.club">Оснащение клубов</a>
+        <a href="#stores" data-i18n="ft.deliv">Доставка</a>
+      </div>
+      <div>
+        <h4 data-i18n="ft.cont">Контакты</h4>
+        <div id="footCont"></div>
+      </div>
+    </div>
+    <div class="demo-note" data-i18n="ft.demo">Демо-концепт редизайна сайта UPGrade. Сделано ZED. Не официальный сайт: товары и цены взяты с upg.uz 15.12.2026, фото товаров принадлежат правообладателям.</div>
+  </div>
+</footer>
+
+<!-- мобильная панель -->
+<nav class="dock" id="dock">
+  <a href="#catalog"><svg class="i"><use href="#i-keyboard"/></svg><span data-i18n="nav.catalog">Каталог</span></a>
+  <a href="#builder"><svg class="i"><use href="#i-cfg"/></svg><span data-i18n="dock.build">Сборка</span></a>
+  <button id="dockSearch"><svg class="i"><use href="#i-search"/></svg><span data-i18n="dock.search">Поиск</span></button>
+  <button id="dockInv"><svg class="i"><use href="#i-bag"/></svg><span data-i18n="inv">Инвентарь</span><span class="dot" id="dockN"></span></button>
+</nav>
+
+<!-- ===== Инвентарь ===== -->
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Инвентарь">
+  <div class="dr-h"><svg class="i"><use href="#i-bag"/></svg><div><h3 data-i18n="inv">Инвентарь</h3><small id="drCount"></small></div><button class="ibtn" data-close aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="dr-xp" id="drXp"></div>
+  <div class="dr-body" id="drBody"></div>
+  <div class="dr-f" id="drFoot"></div>
+</aside>
+
+<!-- ===== Модалки ===== -->
+<div class="modal" id="qv"><div class="shade" data-close></div><div class="mbox hud" id="qvBox"></div></div>
+<div class="modal" id="leadM"><div class="shade" data-close></div><div class="mbox hud lead-box" id="leadBox"></div></div>
+<div class="modal" id="doneM"><div class="shade" data-close></div><div class="mbox hud done-box" id="doneBox"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<!-- ===== Библиотеки (локально, без CDN) ===== -->
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="vendor/gsap/SplitText.min.js"></script>
+<script src="vendor/gsap/Flip.min.js"></script>
+<script src="vendor/gsap/ScrambleTextPlugin.min.js"></script>
+<script src="vendor/lenis/lenis.min.js"></script>
+<script src="vendor/three/three-zed.min.js"></script>
+<script src="vendor/motion/motion.min.js"></script>
+<script src="vendor/lottie/lottie_light.min.js"></script>
+<script src="vendor/confetti/confetti.min.js"></script>
+<script src="kit/zed-kit.js"></script>
+<!-- ===== Сайт ===== -->
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
