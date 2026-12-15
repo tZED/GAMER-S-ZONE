@@ -1,0 +1,42 @@
+/* ZED KIT — стили к zed-kit.js. Цвета меняются переменными. */
+:root{
+  --zk-accent:#33ffb3;
+  --zk-accent-2:#7c5cff;
+  --zk-label-bg:rgba(12,14,22,.62);
+  --zk-label-fg:#eef2ff;
+}
+
+/* ---- подписи деталей при разборке ---- */
+.zk-labels{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.zk-label{position:absolute;left:0;top:0;will-change:transform,opacity;opacity:0;transition:opacity .2s linear}
+.zk-dot{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--zk-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--zk-accent) 25%,transparent),0 0 18px var(--zk-accent)}
+.zk-card{position:absolute;left:26px;top:-22px;width:max-content;max-width:230px;padding:10px 14px 11px;border-radius:14px;
+  background:var(--zk-label-bg);color:var(--zk-label-fg);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 30px rgba(0,0,0,.35)}
+.zk-card::before{content:"";position:absolute;right:100%;top:22px;width:20px;height:1px;background:linear-gradient(90deg,var(--zk-accent),rgba(255,255,255,.5))}
+.zk-card small{display:block;font-size:10px;letter-spacing:.18em;color:var(--zk-accent);margin-bottom:3px}
+.zk-card b{display:block;font-size:14px;line-height:1.2}
+.zk-card span{display:block;font-size:12px;line-height:1.35;opacity:.72;margin-top:4px}
+.zk-label:not(.is-active) .zk-card{padding:6px 11px;top:-15px;background:rgba(12,14,22,.5)}
+.zk-label:not(.is-active) .zk-card small,.zk-label:not(.is-active) .zk-card span{display:none}
+.zk-label:not(.is-active) .zk-card b{font-size:12px;font-weight:600}
+.zk-label:not(.is-active) .zk-card::before{top:14px}
+.zk-label.is-active{z-index:2}
+.zk-label.is-left .zk-card{left:auto;right:26px}
+.zk-label.is-left .zk-card::before{right:auto;left:100%;background:linear-gradient(270deg,var(--zk-accent),rgba(255,255,255,.5))}
+@media (max-width:700px){.zk-card{max-width:150px;padding:7px 10px}.zk-card span{display:none}.zk-card b{font-size:12px}}
+
+/* ---- стекло в стиле iPhone (CSS-версия, работает везде) ---- */
+.zk-glass{
+  position:relative;isolation:isolate;
+  background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 1px rgba(255,255,255,.08),inset 0 0 22px rgba(255,255,255,.06),0 18px 40px rgba(0,0,0,.28);
+}
+/* блик, который ездит за курсором: задайте --mx/--my из JS (см. index.html) */
+.zk-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(240px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.28),transparent 60%);mix-blend-mode:soft-light}
+/* тёмное «дымчатое» стекло для тёмных сайтов */
+.zk-glass--dark{background:linear-gradient(135deg,rgba(14,16,24,.55),rgba(14,16,24,.3));border-color:rgba(255,255,255,.14)}
