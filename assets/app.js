@@ -21,7 +21,7 @@ if (!S.build) S.build = Object.assign({}, B.presets[1].pick);
 /* ---------------- тексты RU / UZ ---------------- */
 const I = {
   ru: {
-    'nav.catalog': 'Каталог', 'nav.builder': 'Конфигуратор', 'nav.upgrade': 'Апгрейд', 'nav.clubs': 'Клубы', 'nav.stores': 'Магазины',
+    'nav.home': 'Главная', 'nav.catalog': 'Каталог', 'nav.builder': 'Конфигуратор', 'nav.upgrade': 'Апгрейд', 'nav.clubs': 'Клубы', 'nav.stores': 'Магазины',
     inv: 'Инвентарь', 'search.ph': 'Найти: PS5, Razer, мышка, кресло…',
     'hero.t1': 'Прокачай', 'hero.t2': 'свой сетап',
     'hero.lead': 'Игровые ПК, консоли, периферия и кресла от официальных партнёров Logitech, HyperX, Razer, Sony и ASUS. Соберём компьютер под твои игры и бесплатно привезём по Ташкенту.',
@@ -90,7 +90,7 @@ const I = {
     ]
   },
   uz: {
-    'nav.catalog': 'Katalog', 'nav.builder': 'Konfigurator', 'nav.upgrade': 'Apgreyd', 'nav.clubs': 'Klublar', 'nav.stores': 'Do‘konlar',
+    'nav.home': 'Bosh sahifa', 'nav.catalog': 'Katalog', 'nav.builder': 'Konfigurator', 'nav.upgrade': 'Apgreyd', 'nav.clubs': 'Klublar', 'nav.stores': 'Do‘konlar',
     inv: 'Inventar', 'search.ph': 'Qidirish: PS5, Razer, sichqoncha, kreslo…',
     'hero.t1': 'Setapingni', 'hero.t2': 'kuchaytir',
     'hero.lead': 'Logitech, HyperX, Razer, Sony va ASUS rasmiy hamkorlaridan o‘yin kompyuterlari, konsollar, periferiya va kreslolar. O‘yinlaringga mos kompyuter yig‘amiz va Toshkent bo‘ylab bepul yetkazamiz.',
@@ -172,7 +172,7 @@ function sfx(type) {
   if (!S.sound) return;
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-    const notes = { click: [[880, 0, .04]], key: [[300 + Math.random() * 80, 0, .03]], add: [[660, 0, .07], [990, .07, .09]], ach: [[523, 0, .1], [659, .09, .1], [784, .18, .1], [1047, .27, .18]], open: [[440, 0, .05], [560, .05, .06]] }[type] || [];
+    const notes = { click: [[880, 0, .04]], key: [[300 + Math.random() * 80, 0, .03]], add: [[660, 0, .07], [990, .07, .09]], ach: [[523, 0, .1], [659, .09, .1], [784, .18, .1], [1047, .27, .18]], open: [[440, 0, .05], [560, .05, .06]], warp: [[220, 0, .08], [330, .07, .08], [495, .14, .08], [740, .5, .12]] }[type] || [];
     notes.forEach(([f, d, len]) => {
       const o = AC.createOscillator(), g = AC.createGain();
       o.type = type === 'key' ? 'triangle' : 'square'; o.frequency.value = f;
@@ -242,7 +242,49 @@ function initHeader() {
   $('#openSearch').onclick = $('#dockSearch').onclick = openSearch;
   $$('[data-sale-link]').forEach((a) => a.addEventListener('click', () => { saleOnly = true; activeCat = 'all'; renderChips(); renderCatalog(); }));
 }
-function goTo(sel) { const el = $(sel); if (!el) return; ZED.lenis ? ZED.lenis.scrollTo(el, { offset: -70 }) : el.scrollIntoView({ behavior: 'smooth' }); }
+/* Переход к разделу. Близко: плавный проезд. Далеко: «быстрое перемещение» как в игре,
+   экран закрывается шторками, страница переносится, шторки открываются. */
+const SEC_KEY = { hero: 'nav.home', modes: 'nav.catalog', explode: 'nav.builder', builder: 'nav.builder', catalog: 'nav.catalog', upgrade: 'nav.upgrade', clubs: 'nav.clubs', why: 'nav.stores', stores: 'nav.stores' };
+let warping = false;
+function warpEl() {
+  let w = $('#warp'); if (w) return w;
+  w = document.createElement('div'); w.id = 'warp'; w.setAttribute('aria-hidden', 'true');
+  w.innerHTML = '<i class="wp-a"></i><i class="wp-b"></i><div class="wp-mid"><div class="wp-k">FAST TRAVEL</div><div class="wp-t"></div><div class="wp-bar"><b></b></div><div class="wp-c">X 41.32 · Y 69.25 · TASHKENT</div></div><i class="wp-line"></i>';
+  document.body.appendChild(w); return w;
+}
+function sectionOf(el) { return el.closest('section,footer') || el; }
+function goTo(sel) {
+  const el = typeof sel === 'string' ? $(sel) : sel; if (!el || warping) return;
+  const L = ZED.lenis, off = -70;
+  const y = el.getBoundingClientRect().top + scrollY + off, dist = Math.abs(y - scrollY), vh = innerHeight;
+  if (!L || reduce) { scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); return; }
+  const ease = (x) => (x < .5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2); // easeInOutQuart
+  if (dist < vh * 1.8) { L.scrollTo(el, { offset: off, duration: Math.min(1.5, .9 + dist / 2500), easing: ease }); return; }
+  // далеко: быстрое перемещение
+  warping = true; sfx('warp');
+  const w = warpEl(), a = $('.wp-a', w), b = $('.wp-b', w), mid = $('.wp-mid', w), bar = $('.wp-bar b', w), line = $('.wp-line', w);
+  const sec = sectionOf(el), name = (t(SEC_KEY[sec.id] || '') !== (SEC_KEY[sec.id] || '') ? t(SEC_KEY[sec.id]) : (($('h2', sec) || {}).textContent || '')).trim();
+  $('.wp-t', w).textContent = name;
+  w.classList.add('on'); L.stop();
+  const tl = gsap.timeline({ defaults: { ease: 'power3.inOut' } });
+  tl.set([a, b], { scaleY: 0 }).set(mid, { opacity: 0, y: 10 }).set(bar, { scaleX: 0 }).set(line, { scaleX: 0, opacity: 1 })
+    .to(line, { scaleX: 1, duration: .28, ease: 'power2.out' })
+    .to([a, b], { scaleY: 1, duration: .42 }, '-=.1')
+    .to(line, { opacity: 0, duration: .2 }, '-=.1')
+    .to(mid, { opacity: 1, y: 0, duration: .25, ease: 'power2.out' }, '-=.15')
+    .add(() => { if (ZED.scramble) ZED.scramble($('.wp-t', w), name, { duration: .5 }); })
+    .to(bar, { scaleX: 1, duration: .55, ease: 'power1.inOut' }, '<')
+    .add(() => { L.start(); L.scrollTo(el, { offset: off, immediate: true, force: true }); ScrollTrigger.update(); })
+    .to(mid, { opacity: 0, y: -10, duration: .2, ease: 'power2.in' }, '+=.08')
+    .to([a, b], { scaleY: 0, duration: .55, ease: 'power3.out' }, '-=.05')
+    .set(line, { scaleX: 0 })
+    .add(() => { w.classList.remove('on'); warping = false; arrive(sec); });
+}
+function arrive(sec) {
+  sec.classList.remove('arrived'); void sec.offsetWidth; sec.classList.add('arrived');
+  setTimeout(() => sec.classList.remove('arrived'), 1400);
+}
+ZED.goTo = goTo;
 function open(el) { el.classList.add('open'); document.body.classList.add('lock'); ZED.lenis && ZED.lenis.stop(); }
 function close(el) { el.classList.remove('open'); if (!$$('.open').some((x) => x.matches('.modal,.drawer,.search,.mmenu'))) { document.body.classList.remove('lock'); ZED.lenis && ZED.lenis.start(); } }
 document.addEventListener('click', (e) => {

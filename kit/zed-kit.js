@@ -47,7 +47,7 @@
       const a = e.target.closest('a[href^="#"]');
       if (!a || a.getAttribute('href').length < 2) return;
       const t = document.querySelector(a.getAttribute('href'));
-      if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -20 }); }
+      if (t) { e.preventDefault(); ZED.goTo ? ZED.goTo(t) : lenis.scrollTo(t, { offset: -20 }); }
     });
     ZED.lenis = lenis;
     return lenis;
